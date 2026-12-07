@@ -12,10 +12,7 @@ __pycache__/
 # IDE
 .vscode/
 
-# Generated datasets (keep data/events.csv tracked)
+# Intermediate raw/staged data (final dataset lives in data/ and is tracked)
 raw/
 staged/
-panel.parquet
-panel_wide.parquet
-panel_wide.csv
 

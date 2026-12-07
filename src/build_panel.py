@@ -4,10 +4,10 @@ Inputs (relative to project root):
     - ``staged/*.parquet``: long format (``week_start | source | metric | segment | value | ...``).
     - ``data/events.csv``: ``date,label,category`` reference events.
 
-Outputs (project root):
-    - ``panel.parquet``: long format, every row kept, with ``valid`` and ``note`` columns.
-    - ``panel_wide.parquet``: one row per week, only valid rows, plus derived columns.
-    - ``panel_wide.csv``: same as ``panel_wide.parquet``, for quick viewing.
+Outputs (under ``data/``):
+    - ``data/panel.parquet``: long format, every row kept, with ``valid`` and ``note`` columns.
+    - ``data/panel_wide.parquet``: one row per week, only valid rows, plus derived columns.
+    - ``data/panel_wide.csv``: same as ``data/panel_wide.parquet``, for quick viewing.
 
 Usage:
     python src/build_panel.py
@@ -18,10 +18,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent      # the folder above src/
 STAGED = ROOT / "staged"
-EVENTS = ROOT / "data/events.csv"
-OUT_LONG = ROOT / "panel.parquet"
-OUT_WIDE = ROOT / "panel_wide.parquet"
-OUT_WIDE_CSV = ROOT / "panel_wide.csv"
+DATA = ROOT / "data"
+EVENTS = DATA / "events.csv"
+OUT_LONG = DATA / "panel.parquet"
+OUT_WIDE = DATA / "panel_wide.parquet"
+OUT_WIDE_CSV = DATA / "panel_wide.csv"
 
 # Quality rules, based on the checks done in steps 1-3.
 # The GH Archive feed is distorted from this week on: the GH Archive / Search ratio is a stable
@@ -163,6 +164,7 @@ def report(df, wide):
 
 def main():
     """Build and save long and wide panel datasets and print a summary report."""
+    DATA.mkdir(parents=True, exist_ok=True)
     df = add_validity(load_staged())
     check(df)
     wide = make_wide(df)

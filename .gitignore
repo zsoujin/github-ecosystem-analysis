@@ -15,4 +15,7 @@ __pycache__/
 # Generated datasets (keep data/events.csv tracked)
 raw/
 staged/
+panel.parquet
+panel_wide.parquet
+panel_wide.csv
 

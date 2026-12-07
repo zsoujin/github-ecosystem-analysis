@@ -26,10 +26,10 @@ ROOT = Path(__file__).resolve().parent.parent      # the folder above src/
 PLAY_URL = "https://play.clickhouse.com/"
 PLAY_USER = "play"
 START = dt.date(2015, 1, 5)                        # a Monday
-# Checked on the playground and on raw hourly files: repository/tag CreateEvents
-# disappear from the feed in Oct 2025, and event volumes look distorted afterwards
-# (push up, fork/watch/PR collapsing). Weeks after this date are not trustworthy.
-GHA_RELIABLE_UNTIL = dt.date(2025, 9, 29)          # exclusive, a Monday
+# The GH Archive / Search ratio is stable (~1.26) through the week of 2025-05-12 and then
+# breaks; repository CreateEvents disappear from the feed in Oct 2025 (checked on the
+# playground and on raw hourly files). Later event volumes look distorted too.
+GHA_RELIABLE_UNTIL = dt.date(2025, 5, 19)          # exclusive, a Monday
 RAW = ROOT / "raw" / "gh_archive" / "counts.csv"
 DONE = ROOT / "raw" / "gh_archive" / "done_chunks.csv"
 STAGED = ROOT / "staged" / "gh_archive.parquet"

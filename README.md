@@ -25,7 +25,7 @@ Diagnostic ClickHouse / raw hourly GH Archive checks live in `src/check_gha_crea
 
 - `src/` — data collection, validation, and panel-building scripts
 - `data/` — final tracked datasets (`panel.parquet`, `panel_wide.parquet`, `panel_wide.csv`) and `events.csv`
-- `notebooks/` — exploratory analysis notebooks and plots
+- `notebooks/` — end-to-end EDA (`notebooks/eda.ipynb`), validation notebooks, and plots
 - `raw/`, `staged/` — intermediate collected data (gitignored)
 
 ## Data Dictionary
